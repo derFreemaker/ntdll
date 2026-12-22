@@ -4,8 +4,6 @@ pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    std.debug.assert(target.result.os.tag == .windows);
-
     const ntdll_mod = b.addModule("ntdll", .{
         .target = target,
         .optimize = optimize,
